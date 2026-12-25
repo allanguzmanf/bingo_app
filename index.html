@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bingo Caller</title>
+  <meta name="theme-color" content="#0e1116" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322a6f0'/><circle cx='50' cy='50' r='32' fill='white'/><text x='50' y='66' font-size='44' font-family='Arial' font-weight='900' text-anchor='middle' fill='%230e1116'>B</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">
+        <div class="logo-ball">B</div>
+        <div class="logo-text">
+          <span class="logo-small">LET'S PLAY</span>
+          <span class="logo-big">BINGO</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">&#9776;</button>
+      <div class="hall">
+        <div class="hall-name" id="hallName"></div>
+        <div class="hall-sub" id="hallSub"></div>
+      </div>
+      <div class="game-counter">
+        GAME <span id="gameNum">1</span> OF <span id="gameTotal">5</span>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <section class="panel current-panel">
+        <h2>Current Call</h2>
+        <div class="big-ball-wrap">
+          <div class="ball big" id="currentBall"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Previous Calls</h2>
+        <div class="prev-balls" id="prevBalls"></div>
+        <button class="link-btn" id="historyBtn">Show History</button>
+      </section>
+
+      <section class="panel">
+        <h2 id="patternTitle">Regular Bingo</h2>
+        <div class="pattern" id="patternGrid"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Total Calls</span><span class="stat-value" id="statCalls">0</span></div>
+        <div class="stat"><span class="stat-label">Balls Left</span><span class="stat-value" id="statLeft">75</span></div>
+        <div class="stat"><span class="stat-label">Next Call In</span><span class="stat-value accent" id="statNext">—</span></div>
+        <div class="stat wide">
+          <span class="stat-label">Game</span>
+          <select class="stat-select accent" id="patternSelect" aria-label="Game pattern"></select>
+        </div>
+        <div class="stat"><span class="stat-label">Prize</span><span class="stat-value accent" id="statPrize">—</span></div>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <div class="controls">
+        <button class="btn primary" id="callBtn">Call Next Ball</button>
+        <button class="btn" id="autoBtn">▶ Auto Call</button>
+        <button class="btn" id="undoBtn">↶ Undo</button>
+        <button class="btn" id="voiceBtn">🔊 Voice On</button>
+        <button class="btn" id="fullscreenBtn">⛶ Fullscreen</button>
+        <button class="btn danger" id="newGameBtn">New Game</button>
+      </div>
+      <p class="hint">Shortcuts: <kbd>Space</kbd> call &middot; <kbd>A</kbd> auto &middot; <kbd>U</kbd> undo &middot; click a number on the board to mark or unmark it by hand.</p>
+    </main>
+  </div>
+
+  <dialog id="historyDialog">
+    <h3>Call History</h3>
+    <div class="history-list" id="historyList"></div>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <h3>Settings</h3>
+    <form method="dialog" id="settingsForm">
+      <label>Title <input name="hall" maxlength="40" /></label>
+      <label>Subtitle <input name="sub" maxlength="40" /></label>
+      <label>Prize <input name="prize" maxlength="20" placeholder="e.g. $5 or Candy bar" /></label>
+      <div class="row">
+        <label>Game # <input name="gameNum" type="number" min="1" max="99" /></label>
+        <label>Total games <input name="gameTotal" type="number" min="1" max="99" /></label>
+      </div>
+      <label>Auto call every (seconds) <input name="interval" type="number" min="3" max="120" /></label>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
